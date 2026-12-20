@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>MachiSeat | Tokyo</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--mint:#d9f5ed;--ink:#183247;--muted:#617789;--paper:#f4f8fb;--line:#dce6ed;--white:#fff;--orange:#f2a65a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",sans-serif}
+header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto;gap:8px}.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.5px}.brand span{color:#8ee3cd}
+.top-actions{display:flex;gap:8px}
+.lang{border:1px solid #ffffff70;background:#ffffff18;color:white;border-radius:10px;padding:8px 10px;font-weight:650;font:inherit;font-weight:650;cursor:pointer}
+.hero{max-width:760px;margin:25px auto 0}.eyebrow{font-size:.75rem;letter-spacing:1.7px;text-transform:uppercase;color:#aee9dc;font-weight:800}.hero h1{font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.08;margin:9px 0}.hero p{color:#e2edf5;max-width:520px;margin:0;line-height:1.55}
+.acct{margin-top:12px;font-size:.8rem;color:#aee9dc;word-break:break-all}
+main{max-width:760px;margin:-12px auto 30px;padding:0 14px;position:relative}.tabs{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:15px;padding:5px;box-shadow:0 6px 22px #15334d12;margin-bottom:15px}.tab{border:0;background:transparent;padding:12px 8px;border-radius:11px;color:var(--muted);font:inherit;font-weight:750;cursor:pointer}.tab.active{background:var(--navy);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #15334d08}.card h2{font-size:1.1rem;margin:0 0 5px}.card h3{font-size:.98rem;margin:16px 0 4px}.sub{color:var(--muted);font-size:.88rem;margin:0 0 16px;line-height:1.45}
+label{display:block;font-weight:700;font-size:.86rem;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd9e3;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-height:45px}input:focus,select:focus{outline:2px solid #8dc8ef;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;border:0;border-radius:11px;background:var(--blue);color:white;font-weight:800;font-size:1rem;padding:13px;margin-top:16px;font-family:inherit;cursor:pointer}.primary:disabled,.secondary:disabled,.google:disabled{opacity:.55}
+.secondary{border:1px solid var(--line);background:white;color:var(--blue);border-radius:9px;padding:9px 12px;font:inherit;font-weight:750;cursor:pointer}.secondary.wide{width:100%;margin-top:10px;padding:12px;border-radius:11px}.secondary.danger{color:#b3261e}
+.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #cbd9e3;background:#fff;color:var(--ink);border-radius:11px;padding:12px;font:inherit;font-weight:750;cursor:pointer}.google b{color:#4285f4;font-size:1.1rem}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:16px 0 2px}.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;font-size:.86rem;padding:12px 0 0;cursor:pointer}
+.note{background:#eef7fb;border-left:4px solid #65a9cf;border-radius:8px;padding:11px 12px;color:#426176;font-size:.82rem;line-height:1.5;margin-top:13px}
+.note.warn{background:#fff6e9;border-left-color:var(--orange);color:#7a4c10}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.82rem;color:#426176;margin-top:14px;line-height:1.45}.check input{width:22px;min-height:22px;height:22px;flex:none;margin:1px 0 0;padding:0}
+.listing{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:10px}.listing-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.pill{background:var(--mint);color:#12624f;padding:4px 8px;border-radius:20px;font-size:.72rem;font-weight:800;white-space:nowrap}.pill.wait{background:#fff1dc;color:#8a5207}.pill.bad{background:#fde8e6;color:#9b2a22}.pill.mine{background:#e3effa;color:#1769aa}.listing p{margin:7px 0;color:var(--muted);font-size:.88rem}.listing strong{font-size:.95rem}.empty{padding:20px;text-align:center;color:var(--muted);background:#f7fafc;border-radius:12px;font-size:.9rem;margin-top:10px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sec{margin-top:12px;padding-top:4px;border-top:1px dashed var(--line)}
+.pts{display:flex;align-items:baseline;gap:8px}.ptsnum{font-size:2.1rem;font-weight:850;color:var(--blue);line-height:1}.pts span+span{color:var(--muted);font-weight:700}
+.hidden{display:none!important}.footer{text-align:center;color:#718596;font-size:.76rem;line-height:1.5;padding:8px 16px 28px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102a43;color:white;padding:12px 16px;border-radius:12px;box-shadow:0 8px 25px #0003;max-width:90%;font-size:.9rem;z-index:5}
+.err{color:#b3261e;font-size:.84rem;margin-top:10px;line-height:1.4}
+@media(min-width:600px){main{padding:0 20px}.card{padding:21px}.hero{padding:0 20px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="fatal" style="display:none;position:sticky;top:0;z-index:99;background:#b3261e;color:#fff;padding:12px 14px;font:14px/1.45 system-ui,sans-serif;word-break:break-word"></div>
+<header>
+  <div class="top">
+    <div class="brand">🚇 Machi<span>Seat</span></div>
+    <div class="top-actions">
+      <button class="lang hidden" id="signOutBtn" type="button">Sign out</button>
+      <button class="lang" id="langBtn" type="button">日本語</button>
+    </div>
+  </div>
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">TOKYO COMMUNITY SEAT SHARING</div>
+    <h1 id="heroTitle">A seat when you need it.</h1>
+    <p id="heroText">Connect with another passenger who is voluntarily offering their seat on the same journey.</p>
+    <div class="acct hidden" id="acct"></div>
+  </section>
+</header>
+
+<main>
+  <!-- Shown only if firebaseConfig has not been filled in -->
+  <section class="card hidden" id="configCard">
+    <h2 id="configTitle">Firebase setup needed</h2>
+    <p class="sub" id="configText">Open index.html and paste your Firebase web app config into firebaseConfig.</p>
+  </section>
+
+  <!-- Sign in / register -->
+  <section class="card hidden" id="authCard">
+    <h2 id="authTitle">Sign in to continue</h2>
+    <p class="sub" id="authSub">Create a free account to post and find seat offers.</p>
+    <button class="google" id="googleBtn" type="button"><b>G</b><span id="googleText">Continue with Google</span></button>
+    <div class="divider"><span id="orLabel">or use email</span></div>
+    <form id="authForm" novalidate>
+      <label for="authEmail" id="emailLabel">Email</label>
+      <input id="authEmail" type="email" autocomplete="email" inputmode="email" required>
+      <label for="authPass" id="passLabel">Password</label>
+      <input id="authPass" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit" id="signInBtn">Sign in</button>
+      <button class="secondary wide" type="button" id="registerBtn">Create account</button>
+      <button class="link" type="button" id="resetBtn">Forgot password?</button>
+    </form>
+    <div class="err hidden" id="authErr" role="alert"></div>
+  </section>
+
+  <!-- Email verification reminder -->
+  <section class="card hidden" id="verifyCard">
+    <h2 id="verifyTitle">Verify your email</h2>
+    <p class="sub" id="verifyText">We sent a verification link.</p>
+    <div class="btnrow">
+      <button class="secondary" type="button" id="resendBtn">Resend email</button>
+      <button class="secondary" type="button" id="verifiedBtn">I've verified</button>
+    </div>
+  </section>
+
+  <div id="appArea" class="hidden">
+    <section class="card" id="pointsCard">
+      <h2 id="pointsTitle">Your kindness points</h2>
+      <div class="pts"><span class="ptsnum" id="pointsNum">0</span><span id="pointsUnit">points</span></div>
+      <p class="sub" id="pointsSub" style="margin:8px 0 0"></p>
+      <div class="note" id="pointsNote"></div>
+    </section>
+    <div class="tabs">
+      <button class="tab active" id="needTab" type="button">I need a seat</button>
+      <button class="tab" id="offerTab" type="button">I can offer a seat</button>
+    </div>
+
+    <section class="card" id="needPanel">
+      <h2 id="needTitle">Find a seat</h2>
+      <p class="sub" id="needSub">Share your route details.</p>
+      <form id="needForm">
+        <label for="needLine" id="lineLabel">Metro line</label>
+        <select id="needLine" required>
+          <option value="Ginza Line">Ginza Line (G)</option>
+          <option value="Marunouchi Line">Marunouchi Line (M)</option>
+          <option value="Hibiya Line">Hibiya Line (H)</option>
+          <option value="Tozai Line">Tozai Line (T)</option>
+          <option value="Chiyoda Line">Chiyoda Line (C)</option>
+          <option value="Yamanote Line">JR Yamanote Line</option>
+        </select>
+        <div class="grid">
+          <div><label for="needFrom" id="fromLabel">Boarding station</label><input id="needFrom" required maxlength="40" placeholder="e.g. Ueno"></div>
+          <div><label for="needTo" id="toLabel">Destination</label><input id="needTo" required maxlength="40" placeholder="e.g. Shibuya"></div>
+        </div>
+        <label for="needTime" id="timeLabel">Approx. departure time</label>
+        <input id="needTime" type="time" required>
+        <label class="check" for="needAck"><input type="checkbox" id="needAck" required><span id="needAckText"></span></label>
+        <button class="primary" type="submit" id="findBtn">Find a possible match</button>
+      </form>
+      <div class="note" id="needNote">A match is only a suggestion. Confirm directly and politely; a seat is never guaranteed.</div>
+      <div id="matches" aria-live="polite"></div>
+    </section>
+
+    <section class="card hidden" id="offerPanel">
+      <h2 id="offerTitle">Offer your seat</h2>
+      <p class="sub" id="offerSub">Let another passenger know when and where you expect to leave your seat.</p>
+      <form id="offerForm">
+        <label for="offerLine" id="offerLineLabel">Metro line</label>
+        <select id="offerLine">
+          <option value="Ginza Line">Ginza Line (G)</option>
+          <option value="Marunouchi Line">Marunouchi Line (M)</option>
+          <option value="Hibiya Line">Hibiya Line (H)</option>
+          <option value="Tozai Line">Tozai Line (T)</option>
+          <option value="Chiyoda Line">Chiyoda Line (C)</option>
+          <option value="Yamanote Line">JR Yamanote Line</option>
+        </select>
+        <div class="grid">
+          <div><label for="offerFrom" id="offerFromLabel">Your current station</label><input id="offerFrom" required maxlength="40" placeholder="e.g. Shinjuku"></div>
+          <div><label for="offerAt" id="offerAtLabel">Seat may be free at</label><input id="offerAt" required maxlength="40" placeholder="e.g. Yoyogi"></div>
+        </div>
+        <label for="offerTime" id="offerTimeLabel">Approx. time</label>
+        <input id="offerTime" type="time" required>
+        <label class="check" for="offerAck"><input type="checkbox" id="offerAck" required><span id="offerAckText"></span></label>
+        <button class="primary" type="submit" id="offerBtn">Publish seat offer</button>
+      </form>
+      <div class="note" id="offerNote">Only offer a seat you are genuinely willing and able to give up. Do not share personal or sensitive information.</div>
+    </section>
+
+    <section class="card hidden" id="incomingCard">
+      <h2 id="incomingTitle">Requests for your seat</h2>
+      <p class="sub" id="incomingSub">Another passenger politely asked. You are free to accept or decline.</p>
+      <div id="incomingList" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="offersTitle">Live seat offers</h2>
+      <p class="sub" id="offersSub">Offers from passengers, updated in real time.</p>
+      <div id="offersList" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 id="safetyTitle">Kindness and safety</h2>
+    <p class="sub" id="safetyText">MachiSeat is a voluntary passenger-to-passenger concept.</p>
+  </section>
+</main>
+<div class="footer" id="footer">MachiSeat · Not affiliated with Tokyo Metro or JR East</div>
+
+<script>
+window.machiseatError=function(m){var b=document.getElementById("fatal");if(!b)return;b.style.display="block";b.textContent=(b.textContent?b.textContent+" | ":"")+m;};
+window.addEventListener("error",function(e){window.machiseatError("Error: "+(e.message||"script error")+(e.lineno?" (line "+e.lineno+")":""));});
+window.addEventListener("unhandledrejection",function(e){window.machiseatError("Error: "+((e.reason&&e.reason.message)||e.reason));});
+setTimeout(function(){if(!window.__machiBooted)window.machiseatError("App script did not start. Open this page in Chrome and check your internet.");},6000);
+</script>
+<script>
+/* ====================================================================
+   1) PASTE YOUR FIREBASE WEB CONFIG HERE
+   Firebase console → Project settings (gear) → General → Your apps →
+   Web app (</>) → "SDK setup and configuration" → Config.
+   These values are NOT secret. Your data is protected by Firestore
+   rules + Authentication, not by hiding this config.
+   ==================================================================== */
+const firebaseConfig = {
+  apiKey: 
+  authDomain: "machiseat-e2139.firebaseapp.com",
+  projectId: "machiseat-e2139",
+  storageBucket: "machiseat-e2139.firebasestorage.app",
+  messagingSenderId: "1012094988309",
+  appId: "PASTE_APP_ID"
+};
+/* ==================================================================== */
+
+(async function () {
+"use strict";
+let initializeApp, getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, initializeFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, query, where, limit, onSnapshot, serverTimestamp, Timestamp;
+let fbReady = false;
+try {
+  const base = "https://www.gstatic.com/firebasejs/10.14.1/";
+  const mods = await Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]);
+  ({ initializeApp } = mods[0]);
+  ({ getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } = mods[1]);
+  ({ initializeFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, writeBatch, query, where, limit, onSnapshot, serverTimestamp, Timestamp } = mods[2]);
+  fbReady = true;
+} catch (e) {
+  console.error(e);
+  window.machiseatError("Could not load Firebase files: " + (e && e.message ? e.message : e));
+}
+
+const $ = id => document.getElementById(id);
+const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE"));
+const LISTING_MINUTES = 90;      // offers and requests expire automatically
+const TIME_WINDOW_MIN = 60;      // matching time tolerance
+
+let app, auth, db;
+if (configured && fbReady) {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  // Auto-detect long polling helps on some Android WebViews
+  db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+}
+
+/* ---------------------------- Language ---------------------------- */
+let lang = "en";
+try {
+  const saved = localStorage.getItem("machiseat_lang");
+  lang = saved || ((navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "en");
+} catch (e) {}
+
+const copy = {
+ en:{
+  eyebrow:"TOKYO COMMUNITY SEAT SHARING",heroTitle:"A seat when you need it.",heroText:"Connect with another passenger who is voluntarily offering their seat on the same journey.",
+  need:"I need a seat",offer:"I can offer a seat",needTitle:"Find a seat",needSub:"Share your route details. Offers from other passengers on the same line appear below in real time.",
+  line:"Metro line",from:"Boarding station",to:"Destination",time:"Approx. departure time",find:"Find a possible match",
+  needNote:"A match is only a suggestion. Confirm directly and politely; a seat is never guaranteed.",
+  offerTitle:"Offer your seat",offerSub:"Let another passenger know when and where you expect to leave your seat.",
+  offerFrom:"Your current station",offerAt:"Seat may be free at",offerTime:"Approx. time",offerBtn:"Publish seat offer",
+  offerNote:"Only offer a seat you are genuinely willing and able to give up. Do not share personal or sensitive information.",
+  offersTitle:"Live seat offers",offersSub:"Offers from passengers, updated in real time. Each one expires automatically after about 90 minutes.",
+  safetyTitle:"Kindness and safety",safetyText:"MachiSeat is a voluntary passenger-to-passenger concept, not an official Tokyo Metro service. Never block doors or aisles, follow station staff instructions, and respect priority seating and anyone who declines.",
+  footer:"MachiSeat · Not affiliated with Tokyo Metro or JR East · No real-time train or seat data · A seat is never guaranteed",
+  empty:"No offers right now. Be the first to offer a seat.",match:"Possible matching offers",noMatch:"No matching offers yet. This list updates automatically when one appears.",at:"Seat may be free at",around:"Around",remove:"Remove",removed:"Removed.",same:"Same line",station:"Seat handoff station",
+  /* new */
+  authTitle:"Sign in to continue",authSub:"Create a free account to post and find seat offers. Your email is never shown to other passengers.",
+  google:"Continue with Google",or:"or use email",email:"Email",password:"Password (8+ characters)",signIn:"Sign in",register:"Create account",reset:"Forgot password?",signOut:"Sign out",signedInAs:"Signed in as",
+  verifyTitle:"Verify your email",verifyText:"We sent a verification link to your email (check spam too). You can browse now, and posting or asking is enabled once you verify.",
+  resend:"Resend email",iVerified:"I've verified",verifySent:"Verification email sent.",verifiedOk:"Email verified. Thank you!",notVerifiedYet:"Not verified yet. Please open the link in the email first.",verifyFirst:"Please verify your email before posting or asking.",
+  registered:"Account created. Please check your email to verify it.",resetSent:"If that account exists, a password reset email has been sent.",enterEmail:"Enter your email first.",pwShort:"Password must be at least 8 characters.",
+  needAck:"I will not take or offer a priority seat ahead of someone who needs it, and I understand a seat is never guaranteed.",
+  offerAck:"I am genuinely willing to give up this seat, it is not a priority seat I should leave to others, and I understand a seat is never guaranteed.",
+  requestSaved:"Your request is live. Matches appear below automatically.",offerSaved:"Your offer is live.",
+  requestsTitle:"Your seat requests",noRequests:"No active requests.",cancelReq:"Cancel request",min:"min left",
+  asksTitle:"Your asks",ask:"Ask politely",asked:"Your polite request was sent.",waiting:"Waiting for reply",accepted:"Accepted",declined:"Declined",cancelled:"Cancelled",cancel:"Cancel",yours:"Yours",
+  hintShow:"Hint from the passenger",incomingTitle:"Requests for your seat",incomingSub:"Another passenger politely asked. You are free to accept or decline.",
+  accept:"Accept",decline:"Decline",carLabel:"Your car (coach) number - shared only with this passenger",hintLabel:"Optional note for this passenger, e.g. door number (max 60 characters)",hintPh:"e.g. Car 5, near door 3",
+  acceptedMsg:"Accepted. Meet politely and never block doors or aisles.",declinedMsg:"Declined.",
+  configTitle:"Firebase setup needed",configText:"Open index.html and paste your Firebase web app config into firebaseConfig near the top of the script.",
+  syncError:"Could not sync. Check your connection or the Firestore rules.",permErr:"Not allowed. Verify your email, or the listing may have expired.",genericErr:"Something went wrong. Please try again.",
+  err_invalid_email:"That email address looks invalid.",err_missing_password:"Please enter your password.",err_user_not_found:"Email or password is incorrect.",err_wrong_password:"Email or password is incorrect.",err_invalid_credential:"Email or password is incorrect.",
+  err_email_already_in_use:"That email is already registered. Try signing in.",err_weak_password:"Password is too weak. Use at least 8 characters.",err_too_many_requests:"Too many attempts. Please wait a bit and try again.",
+  err_network_request_failed:"Network problem. Check your connection.",err_unauthorized_domain:"This website address is not in Firebase Authorized domains.",err_operation_not_allowed:"This sign-in method is not enabled in Firebase.",err_user_disabled:"This account has been disabled.",
+  offerCarLabel:"Car (coach) number - optional",carSkip:"Skip / not sure",
+  pointsTitle:"Your kindness points",pointsUnit:"points",pointsNote:"You earn 10 points each time the passenger confirms they received your seat. Points are only a thank-you: they have no cash value and guarantee nothing.",
+  seatsShared:"seats shared",lvl0:"Just starting",lvl1:"Kind passenger",lvl2:"Seat hero",
+  gotIt:"I got the seat - thank you",completed:"Completed",thanksDone:"Thank you! Points were sent to that passenger."
+ },
+ ja:{
+  eyebrow:"東京・乗客同士の席ゆずり",heroTitle:"必要なときに、座れる安心を。",heroText:"同じルートを利用する乗客同士で、座席をゆずり合うためのサービスです。",
+  need:"席を探す",offer:"席をゆずる",needTitle:"席を探す",needSub:"ルートを入力してください。同じ路線で席をゆずりたい人の情報が、下にリアルタイムで表示されます。",
+  line:"路線",from:"乗車駅",to:"目的地",time:"出発予定時刻",find:"席を検索",
+  needNote:"表示される候補は提案であり、座席を保証するものではありません。相手に丁寧に確認してください。",
+  offerTitle:"席をゆずる",offerSub:"いつ、どこで席を空けられるかを登録しましょう。",
+  offerFrom:"現在の駅",offerAt:"席を空ける予定の駅",offerTime:"予定時刻",offerBtn:"席の情報を登録",
+  offerNote:"実際にゆずる意思がある場合のみ登録してください。個人情報や機密情報は入力しないでください。",
+  offersTitle:"リアルタイムの席情報",offersSub:"乗客からの席情報をリアルタイムで表示します。登録から約90分で自動的に終了します。",
+  safetyTitle:"思いやりと安全",safetyText:"MachiSeatは乗客同士の任意の助け合いを想定したサービスで、東京メトロの公式サービスではありません。ドアや通路をふさがず、駅係員の指示に従い、優先席と相手の意思を尊重してください。",
+  footer:"MachiSeat · 東京メトロ・JR東日本とは無関係です · リアルタイムの運行・座席情報はありません · 座席は保証されません",
+  empty:"現在、席の登録はありません。最初に登録してみましょう。",match:"一致する可能性のある席",noMatch:"一致する席はまだありません。新しい情報が登録されると自動で表示されます。",at:"席を空ける予定の駅",around:"時刻",remove:"削除",removed:"削除しました。",same:"同じ路線",station:"受け渡し駅",
+  authTitle:"ログインして続ける",authSub:"無料アカウントを作成すると、席の登録と検索ができます。メールアドレスは他の乗客には表示されません。",
+  google:"Googleで続ける",or:"またはメールで",email:"メールアドレス",password:"パスワード(8文字以上)",signIn:"ログイン",register:"アカウント作成",reset:"パスワードを忘れた場合",signOut:"ログアウト",signedInAs:"ログイン中",
+  verifyTitle:"メールアドレスの確認",verifyText:"確認用のリンクをメールで送信しました(迷惑メールもご確認ください)。閲覧はできますが、登録やお願いはメール確認後に利用できます。",
+  resend:"メールを再送",iVerified:"確認しました",verifySent:"確認メールを送信しました。",verifiedOk:"メールアドレスを確認しました。ありがとうございます。",notVerifiedYet:"まだ確認されていません。メール内のリンクを先に開いてください。",verifyFirst:"登録やお願いの前に、メールアドレスを確認してください。",
+  registered:"アカウントを作成しました。確認メールをご確認ください。",resetSent:"該当するアカウントがある場合、パスワード再設定メールを送信しました。",enterEmail:"先にメールアドレスを入力してください。",pwShort:"パスワードは8文字以上にしてください。",
+  needAck:"席を必要とする人より先に優先席を利用したり、ゆずってもらったりしません。座席は保証されないことを理解しています。",
+  offerAck:"この席を本当にゆずる意思があります。優先席ではなく、座席は保証されないことを理解しています。",
+  requestSaved:"リクエストを登録しました。一致する席が下に自動で表示されます。",offerSaved:"席の情報を登録しました。",
+  requestsTitle:"あなたのリクエスト",noRequests:"有効なリクエストはありません。",cancelReq:"リクエストを取り消す",min:"分",
+  asksTitle:"送信したお願い",ask:"丁寧にお願いする",asked:"お願いを送信しました。",waiting:"返事待ち",accepted:"承諾されました",declined:"辞退されました",cancelled:"取り消し済み",cancel:"取り消す",yours:"あなた",
+  hintShow:"相手からのヒント",incomingTitle:"あなたの席へのお願い",incomingSub:"他の乗客から丁寧なお願いが届いています。承諾するかどうかは自由です。",
+  accept:"承諾する",decline:"辞退する",carLabel:"あなたの号車(この乗客にだけ共有されます)",hintLabel:"この乗客へのメモ(任意)例:ドア番号(60文字まで)",hintPh:"例:5号車、3番ドア付近",
+  acceptedMsg:"承諾しました。ドアや通路をふさがず、丁寧にお会いください。",declinedMsg:"辞退しました。",
+  configTitle:"Firebaseの設定が必要です",configText:"index.html を開き、スクリプト上部の firebaseConfig にFirebaseのWebアプリ設定を貼り付けてください。",
+  syncError:"同期できませんでした。接続またはFirestoreルールを確認してください。",permErr:"操作できません。メール確認が済んでいるか、掲載が終了していないか確認してください。",genericErr:"問題が発生しました。もう一度お試しください。",
+  err_invalid_email:"メールアドレスの形式が正しくありません。",err_missing_password:"パスワードを入力してください。",err_user_not_found:"メールアドレスまたはパスワードが違います。",err_wrong_password:"メールアドレスまたはパスワードが違います。",err_invalid_credential:"メールアドレスまたはパスワードが違います。",
+  err_email_already_in_use:"このメールアドレスは登録済みです。ログインしてください。",err_weak_password:"パスワードが弱すぎます。8文字以上にしてください。",err_too_many_requests:"試行回数が多すぎます。しばらくしてからお試しください。",
+  err_network_request_failed:"ネットワークエラーです。接続を確認してください。",err_unauthorized_domain:"このサイトのアドレスがFirebaseの承認済みドメインにありません。",err_operation_not_allowed:"このログイン方法はFirebaseで有効になっていません。",err_user_disabled:"このアカウントは無効化されています。",
+  offerCarLabel:"号車(任意)",carSkip:"指定しない",
+  pointsTitle:"あなたの思いやりポイント",pointsUnit:"ポイント",pointsNote:"ゆずった相手が「座れました」と確認するたびに10ポイントが貯まります。ポイントは感謝の印であり、現金価値や特典の保証はありません。",
+  seatsShared:"回ゆずりました",lvl0:"はじめの一歩",lvl1:"やさしい乗客",lvl2:"席ゆずりヒーロー",
+  gotIt:"座れました・ありがとう",completed:"完了",thanksDone:"ありがとうございます!相手にポイントが届きます。"
+ }
+};
+const t = key => (copy[lang] && copy[lang][key]) || copy.en[key] || key;
+const setText = (id, key) => { const el = $(id); if (el) el.textContent = t(key); };
+
+/* ---------------------------- State ---------------------------- */
+const state = { user: null, offers: [], myRequests: [], incoming: [], outgoing: [], completed: [] };
+let unsubs = [];
+
+/* ---------------------------- Helpers ---------------------------- */
+const norm = s => String(s || "").normalize("NFKC").trim().toLowerCase().replace(/\s*(station|駅)$/, "");
+const toMin = hhmm => { const [h, m] = String(hhmm || "0:0").split(":").map(Number); return h * 60 + m; };
+const timeDiff = (a, b) => { const d = Math.abs(toMin(a) - toMin(b)); return Math.min(d, 1440 - d); };
+const ms = ts => (ts && ts.toMillis ? ts.toMillis() : Date.now());
+const isActive = x => x && x.expiresAt && x.expiresAt.toMillis() > Date.now();
+const minsLeft = x => Math.max(1, Math.round((x.expiresAt.toMillis() - Date.now()) / 60000));
+const newestFirst = (a, b) => ms(b.createdAt) - ms(a.createdAt);
+const expiryStamp = () => Timestamp.fromMillis(Date.now() + LISTING_MINUTES * 60000);
+const POINTS_PER_SEAT = 10;
+const carText = n => (lang === "ja" ? `${n}号車` : `Car ${n}`);
+const carSuffix = x => (x && x.car ? ` · ${carText(x.car)}` : "");
+function carSelect(id) {
+  const sel = document.createElement("select"); sel.id = id;
+  const first = document.createElement("option"); first.value = ""; first.textContent = t("carSkip"); sel.appendChild(first);
+  for (let i = 1; i <= 15; i++) { const o = document.createElement("option"); o.value = String(i); o.textContent = carText(i); sel.appendChild(o); }
+  return sel;
+}
+function renderPoints() {
+  const n = state.completed.length;
+  $("pointsNum").textContent = String(n * POINTS_PER_SEAT);
+  const lvl = n >= 10 ? "lvl2" : n >= 3 ? "lvl1" : "lvl0";
+  $("pointsSub").textContent = `${n} ${t("seatsShared")} · ${t(lvl)}`;
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;   // textContent only: no HTML injection
+  return n;
+}
+function toast(message) {
+  const n = el("div", "toast", message);
+  n.setAttribute("role", "status");
+  document.body.appendChild(n);
+  setTimeout(() => n.remove(), 2800);
+}
+function fail(err) {
+  console.error(err);
+  toast(err && err.code === "permission-denied" ? t("permErr") : t("genericErr"));
+}
+function authErrorText(e) {
+  const key = "err_" + String((e && e.code) || "").replace("auth/", "").replace(/-/g, "_");
+  return copy[lang][key] ? t(key) : t("genericErr");
+}
+async function busy(btn, fn) {
+  if (btn) btn.disabled = true;
+  try { await fn(); } finally { if (btn) btn.disabled = false; }
+}
+function guardWrite() {
+  if (!state.user) return false;
+  if (!state.user.emailVerified) { toast(t("verifyFirst")); return false; }
+  return true;
+}
+function statusPill(status) {
+  const map = { completed: ["pill", "completed"], pending: ["pill wait", "waiting"], accepted: ["pill", "accepted"], declined: ["pill bad", "declined"], cancelled: ["pill bad", "cancelled"] };
+  const [cls, key] = map[status] || ["pill", "same"];
+  return el("span", cls, t(key));
+}
+function sameStationMatch(req, offer) {
+  return norm(offer.from) === norm(req.from) || norm(offer.at) === norm(req.to);
+}
+
+/* ---------------------------- Static text ---------------------------- */
+function renderStatic() {
+  document.documentElement.lang = lang;
+  const ids = {
+    eyebrow:"eyebrow",heroTitle:"heroTitle",heroText:"heroText",needTitle:"needTitle",needSub:"needSub",lineLabel:"line",fromLabel:"from",toLabel:"to",timeLabel:"time",findBtn:"find",needNote:"needNote",
+    offerTitle:"offerTitle",offerSub:"offerSub",offerLineLabel:"line",offerFromLabel:"offerFrom",offerAtLabel:"offerAt",offerTimeLabel:"offerTime",offerBtn:"offerBtn",offerNote:"offerNote",
+    offersTitle:"offersTitle",offersSub:"offersSub",safetyTitle:"safetyTitle",safetyText:"safetyText",footer:"footer",
+    authTitle:"authTitle",authSub:"authSub",googleText:"google",orLabel:"or",emailLabel:"email",passLabel:"password",signInBtn:"signIn",registerBtn:"register",resetBtn:"reset",signOutBtn:"signOut",
+    verifyTitle:"verifyTitle",verifyText:"verifyText",resendBtn:"resend",verifiedBtn:"iVerified",needAckText:"needAck",offerAckText:"offerAck",
+    incomingTitle:"incomingTitle",incomingSub:"incomingSub",configTitle:"configTitle",configText:"configText",pointsTitle:"pointsTitle",pointsUnit:"pointsUnit",pointsNote:"pointsNote"
+  };
+  Object.entries(ids).forEach(([id, k]) => setText(id, k));
+  $("needTab").textContent = t("need");
+  $("offerTab").textContent = t("offer");
+  $("langBtn").textContent = lang === "en" ? "日本語" : "English";
+  const acct = $("acct");
+  if (state.user) acct.textContent = `${t("signedInAs")}: ${state.user.email || ""}`;
+}
+
+/* ---------------------------- Auth view ---------------------------- */
+function renderAuthState() {
+  const signedIn = !!state.user;
+  $("configCard").classList.toggle("hidden", configured);
+  $("authCard").classList.toggle("hidden", !(configured && fbReady) || signedIn);
+  $("appArea").classList.toggle("hidden", !(configured && fbReady) || !signedIn);
+  $("verifyCard").classList.toggle("hidden", !(signedIn && !state.user.emailVerified));
+  $("signOutBtn").classList.toggle("hidden", !signedIn);
+  $("acct").classList.toggle("hidden", !signedIn);
+}
+function showTab(which) {
+  $("needPanel").classList.toggle("hidden", which !== "need");
+  $("offerPanel").classList.toggle("hidden", which !== "offer");
+  $("needTab").classList.toggle("active", which === "need");
+  $("offerTab").classList.toggle("active", which === "offer");
+}
+
+/* ---------------------------- Live rendering ---------------------------- */
+function renderLive() {
+  if (!state.user) return;
+  renderOffers();
+  renderRequests();
+  renderIncoming();
+  renderPoints();
+}
+
+function renderOffers() {
+  const root = $("offersList"); root.innerHTML = "";
+  const list = state.offers.filter(isActive).sort(newestFirst);
+  if (!list.length) { root.appendChild(el("div", "empty", t("empty"))); return; }
+  list.forEach(o => {
+    const mine = o.uid === state.user.uid;
+    const card = el("div", "listing");
+    const top = el("div", "listing-top");
+    top.append(el("strong", "", o.line), el("span", mine ? "pill mine" : "pill", mine ? t("yours") : t("same")));
+    card.appendChild(top);
+    card.appendChild(el("p", "", `${o.from} → ${o.at} · ${t("around")} ${o.time}${carSuffix(o)} · ${minsLeft(o)} ${t("min")}`));
+    if (mine) {
+      const btn = el("button", "secondary", t("remove")); btn.type = "button";
+      btn.addEventListener("click", () => busy(btn, async () => {
+        try { await deleteDoc(doc(db, "offers", o.id)); toast(t("removed")); } catch (e) { fail(e); }
+      }));
+      card.appendChild(btn);
+    }
+    root.appendChild(card);
+  });
+}
+
+function renderRequests() {
+  const root = $("matches"); root.innerHTML = "";
+  const reqs = state.myRequests.filter(isActive).sort(newestFirst);
+  root.appendChild(el("h3", "", t("requestsTitle")));
+  if (!reqs.length) { root.appendChild(el("div", "empty", t("noRequests"))); return; }
+
+  reqs.forEach(r => {
+    const card = el("div", "listing");
+    const top = el("div", "listing-top");
+    top.append(el("strong", "", r.line), el("span", "pill wait", `${minsLeft(r)} ${t("min")}`));
+    card.appendChild(top);
+    card.appendChild(el("p", "", `${r.from} → ${r.to} · ${t("around")} ${r.time}`));
+
+    // Asks already sent for this request (stay visible even after an offer closes)
+    const asks = state.outgoing.filter(m => m.requestId === r.id && isActive(m)).sort(newestFirst);
+    if (asks.length) {
+      const sec = el("div", "sec");
+      sec.appendChild(el("h3", "", t("asksTitle")));
+      asks.forEach(m => {
+        const row = el("div", "listing");
+        const rt = el("div", "listing-top");
+        rt.append(el("strong", "", `${m.from} → ${m.at}`), statusPill(m.status));
+        row.appendChild(rt);
+        if (m.car) row.appendChild(el("p", "", carText(m.car)));
+        if (m.status === "accepted" && m.hint) row.appendChild(el("p", "", `${t("hintShow")}: ${m.hint}`));
+        if (m.status === "accepted") row.appendChild(el("p", "", t("acceptedMsg")));
+        if (m.status === "accepted") {
+          const g = el("button", "secondary", t("gotIt")); g.type = "button";
+          g.addEventListener("click", () => busy(g, async () => {
+            if (!guardWrite()) return;
+            try { await updateDoc(doc(db, "matches", m.id), { status: "completed" }); toast(t("thanksDone")); } catch (e) { fail(e); }
+          }));
+          const wrap = el("div", "btnrow"); wrap.appendChild(g); row.appendChild(wrap);
+        }
+        if (m.status === "pending" || m.status === "accepted") {
+          const b = el("button", "secondary danger", t("cancel")); b.type = "button";
+          b.addEventListener("click", () => busy(b, async () => {
+            try { await updateDoc(doc(db, "matches", m.id), { status: "cancelled" }); } catch (e) { fail(e); }
+          }));
+          row.appendChild(b);
+        }
+        sec.appendChild(row);
+      });
+      card.appendChild(sec);
+    }
+
+    // Live candidate offers
+    const askedIds = new Set(state.outgoing.filter(m => m.requestId === r.id).map(m => m.offerId));
+    const alreadyAskedAny = new Set(state.outgoing.map(m => m.offerId));
+    const cands = state.offers
+      .filter(o => isActive(o) && o.line === r.line && o.uid !== state.user.uid && sameStationMatch(r, o) && timeDiff(o.time, r.time) <= TIME_WINDOW_MIN)
+      .filter(o => !askedIds.has(o.id) && !alreadyAskedAny.has(o.id))
+      .sort((a, b) => timeDiff(a.time, r.time) - timeDiff(b.time, r.time));
+
+    const sec2 = el("div", "sec");
+    sec2.appendChild(el("h3", "", cands.length ? t("match") : t("noMatch")));
+    cands.forEach(o => {
+      const row = el("div", "listing");
+      const rt = el("div", "listing-top");
+      rt.append(el("strong", "", o.line), el("span", "pill", t("same")));
+      row.appendChild(rt);
+      row.appendChild(el("p", "", `${o.from} → ${o.at} · ${t("around")} ${o.time}${carSuffix(o)}`));
+      const b = el("button", "secondary", t("ask")); b.type = "button";
+      b.addEventListener("click", () => askForSeat(r, o, b));
+      row.appendChild(b);
+      sec2.appendChild(row);
+    });
+    card.appendChild(sec2);
+
+    const cancel = el("button", "secondary danger", t("cancelReq")); cancel.type = "button";
+    cancel.style.marginTop = "12px";
+    cancel.addEventListener("click", () => busy(cancel, async () => {
+      try { await deleteDoc(doc(db, "requests", r.id)); toast(t("removed")); } catch (e) { fail(e); }
+    }));
+    card.appendChild(cancel);
+    root.appendChild(card);
+  });
+}
+
+function renderIncoming() {
+  const root = $("incomingList"); root.innerHTML = "";
+  const list = state.incoming.filter(m => isActive(m) && (m.status === "pending" || m.status === "accepted")).sort(newestFirst);
+  $("incomingCard").classList.toggle("hidden", !list.length);
+  list.forEach(m => {
+    const card = el("div", "listing");
+    const top = el("div", "listing-top");
+    top.append(el("strong", "", `${m.line}`), statusPill(m.status));
+    card.appendChild(top);
+    card.appendChild(el("p", "", `${m.from} → ${m.at}${carSuffix(m)}`));
+    if (m.status === "accepted" && m.hint) card.appendChild(el("p", "", m.hint));
+
+    if (m.status === "pending") {
+      const carLab = el("label", "", t("carLabel")); carLab.htmlFor = "car_" + m.id;
+      const sel = carSelect("car_" + m.id);
+      const lab = el("label", "", t("hintLabel")); lab.htmlFor = "hint_" + m.id;
+      const inp = el("input"); inp.id = "hint_" + m.id; inp.maxLength = 60; inp.placeholder = t("hintPh");
+      card.append(carLab, sel, lab, inp);
+      const row = el("div", "btnrow");
+      const yes = el("button", "secondary", t("accept")); yes.type = "button";
+      const no = el("button", "secondary danger", t("decline")); no.type = "button";
+      yes.addEventListener("click", () => busy(yes, () => respond(m, "accepted", inp.value.trim(), parseInt(sel.value, 10))));
+      no.addEventListener("click", () => busy(no, () => respond(m, "declined", "")));
+      row.append(yes, no); card.appendChild(row);
+    } else {
+      const b = el("button", "secondary danger", t("cancel")); b.type = "button";
+      b.addEventListener("click", () => busy(b, async () => {
+        try { await updateDoc(doc(db, "matches", m.id), { status: "cancelled" }); } catch (e) { fail(e); }
+      }));
+      card.appendChild(b);
+    }
+    root.appendChild(card);
+  });
+}
+
+/* ---------------------------- Firestore actions ---------------------------- */
+async function askForSeat(r, o, btn) {
+  if (!guardWrite()) return;
+  await busy(btn, async () => {
+    try {
+      // Deterministic ID = one ask per offer per passenger (a "no" is respected)
+      await setDoc(doc(db, "matches", `${o.id}_${state.user.uid}`), {
+        offerId: o.id, offerUid: o.uid, requestId: r.id, requestUid: state.user.uid,
+        line: o.line, from: o.from, at: o.at, to: r.to,
+        status: "pending", createdAt: serverTimestamp(), expiresAt: o.expiresAt
+      });
+      toast(t("asked"));
+    } catch (e) { fail(e); }
+  });
+}
+
+async function respond(m, status, hint, car) {
+  if (!guardWrite()) return;
+  try {
+    const batch = writeBatch(db);
+    const patch = { status };
+    if (status === "accepted" && hint) patch.hint = hint;
+    if (status === "accepted" && car >= 1 && car <= 15) patch.car = car;
+    batch.update(doc(db, "matches", m.id), patch);
+    if (status === "accepted") batch.update(doc(db, "offers", m.offerId), { status: "closed" }); // one seat, one passenger
+    await batch.commit();
+    toast(status === "accepted" ? t("acceptedMsg") : t("declinedMsg"));
+  } catch (e) { fail(e); }
+}
+
+/* ---------------------------- Listeners ---------------------------- */
+function listen(q, key) {
+  unsubs.push(onSnapshot(q, snap => {
+    state[key] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderLive();
+  }, err => { console.error(err); toast(t("syncError")); }));
+}
+function startListeners(uid) {
+  listen(query(collection(db, "offers"), where("status", "==", "open"), limit(100)), "offers");
+  listen(query(collection(db, "requests"), where("uid", "==", uid), limit(30)), "myRequests");
+  listen(query(collection(db, "matches"), where("offerUid", "==", uid), limit(50)), "incoming");
+  listen(query(collection(db, "matches"), where("requestUid", "==", uid), limit(50)), "outgoing");
+  // Points = completed matches where YOU gave the seat (only the receiving passenger can mark a match completed)
+  listen(query(collection(db, "matches"), where("offerUid", "==", uid), where("status", "==", "completed"), limit(500)), "completed");
+}
+function stopListeners() {
+  unsubs.forEach(u => u()); unsubs = [];
+  state.offers = []; state.myRequests = []; state.incoming = []; state.outgoing = []; state.completed = [];
+}
+
+/* ---------------------------- Auth actions ---------------------------- */
+function showAuthError(e) {
+  const box = $("authErr");
+  if (!e) { box.classList.add("hidden"); box.textContent = ""; return; }
+  console.error(e);
+  box.textContent = typeof e === "string" ? e : authErrorText(e);
+  box.classList.remove("hidden");
+}
+function readCreds() {
+  return { email: $("authEmail").value.trim(), pass: $("authPass").value };
+}
+if (configured && fbReady) {
+  onAuthStateChanged(auth, user => {
+    stopListeners();
+    state.user = user;
+    if (user) startListeners(user.uid);
+    renderStatic(); renderAuthState(); renderLive();
+  });
+  getRedirectResult(auth).catch(showAuthError);
+
+  $("authForm").addEventListener("submit", e => {
+    e.preventDefault(); showAuthError(null);
+    const { email, pass } = readCreds();
+    if (!email) return showAuthError(t("err_invalid_email"));
+    if (!pass) return showAuthError(t("err_missing_password"));
+    busy($("signInBtn"), async () => {
+      try { await signInWithEmailAndPassword(auth, email, pass); } catch (err) { showAuthError(err); }
+    });
+  });
+  $("registerBtn").addEventListener("click", () => {
+    showAuthError(null);
+    const { email, pass } = readCreds();
+    if (!email) return showAuthError(t("err_invalid_email"));
+    if (pass.length < 8) return showAuthError(t("pwShort"));
+    busy($("registerBtn"), async () => {
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await sendEmailVerification(cred.user);
+        toast(t("registered"));
+      } catch (err) { showAuthError(err); }
+    });
+  });
+  $("resetBtn").addEventListener("click", () => {
+    showAuthError(null);
+    const { email } = readCreds();
+    if (!email) return showAuthError(t("enterEmail"));
+    busy($("resetBtn"), async () => {
+      try { await sendPasswordResetEmail(auth, email); } catch (err) { console.error(err); }
+      toast(t("resetSent"));   // same message either way: do not reveal which emails exist
+    });
+  });
+  $("googleBtn").addEventListener("click", async () => {
+    showAuthError(null);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      const fallback = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"];
+      const silent = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
+      if (fallback.includes(err.code)) { try { await signInWithRedirect(auth, provider); } catch (e2) { showAuthError(e2); } }
+      else if (!silent.includes(err.code)) showAuthError(err);
+    }
+  });
+  $("signOutBtn").addEventListener("click", () => signOut(auth));
+
+  $("resendBtn").addEventListener("click", () => busy($("resendBtn"), async () => {
+    try { await sendEmailVerification(auth.currentUser); toast(t("verifySent")); } catch (e) { fail(e); }
+  }));
+  $("verifiedBtn").addEventListener("click", () => busy($("verifiedBtn"), async () => {
+    try {
+      await auth.currentUser.reload();
+      await auth.currentUser.getIdToken(true);   // refresh token so rules see email_verified = true
+      state.user = auth.currentUser;
+      renderAuthState();
+      toast(state.user.emailVerified ? t("verifiedOk") : t("notVerifiedYet"));
+    } catch (e) { fail(e); }
+  }));
+
+  /* ---- Forms ---- */
+  $("offerForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!guardWrite()) return;
+    const o = {
+      uid: state.user.uid, line: $("offerLine").value,
+      from: $("offerFrom").value.trim(), at: $("offerAt").value.trim(), time: $("offerTime").value,
+      status: "open", ack: $("offerAck").checked, createdAt: serverTimestamp(), expiresAt: expiryStamp()
+    };
+    if (!o.from || !o.at || !o.time || !o.ack) return;
+    busy($("offerBtn"), async () => {
+      try {
+        await addDoc(collection(db, "offers"), o);
+        $("offerForm").reset(); toast(t("offerSaved")); showTab("need");
+      } catch (err) { fail(err); }
+    });
+  });
+  $("needForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!guardWrite()) return;
+    const r = {
+      uid: state.user.uid, line: $("needLine").value,
+      from: $("needFrom").value.trim(), to: $("needTo").value.trim(), time: $("needTime").value,
+      status: "open", ack: $("needAck").checked, createdAt: serverTimestamp(), expiresAt: expiryStamp()
+    };
+    if (!r.from || !r.to || !r.time || !r.ack) return;
+    busy($("findBtn"), async () => {
+      try {
+        await addDoc(collection(db, "requests"), r);
+        $("needForm").reset(); toast(t("requestSaved"));
+      } catch (err) { fail(err); }
+    });
+  });
+}
+
+/* ---------------------------- UI wiring ---------------------------- */
+$("needTab").addEventListener("click", () => showTab("need"));
+$("offerTab").addEventListener("click", () => showTab("offer"));
+$("langBtn").addEventListener("click", () => {
+  lang = lang === "en" ? "ja" : "en";
+  try { localStorage.setItem("machiseat_lang", lang); } catch (e) {}
+  renderStatic(); renderLive();
+});
+setInterval(renderLive, 30000);   // refresh "min left" and drop expired listings
+
+renderStatic();
+renderAuthState();
+window.__machiBooted = true;
+})();
+</script>
+</body>
+</html>
